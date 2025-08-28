@@ -1,5 +1,7 @@
 import {
+  AuthActionType,
   AuthStatus,
+  type AuthActionHandlerMap,
   type AuthLoginErrorAction,
   type AuthLoginSuccessAction,
   type AuthState,
@@ -55,9 +57,9 @@ const authLogoutActionHandler = (state: AuthState): AuthStateIdle => {
   };
 };
 
-export const authActionHandler = {
-  loginRequest: authLoginRequestActionHandler,
-  loginSuccess: authLoginSuccessActionHandler,
-  loginError: authLoginErrorActionHandler,
-  logout: authLogoutActionHandler,
+export const authActionHandler: AuthActionHandlerMap = {
+  [AuthActionType.LOGIN_REQUEST]: authLoginRequestActionHandler,
+  [AuthActionType.LOGIN_SUCCESS]: authLoginSuccessActionHandler,
+  [AuthActionType.LOGIN_ERROR]: authLoginErrorActionHandler,
+  [AuthActionType.LOGOUT]: authLogoutActionHandler,
 };

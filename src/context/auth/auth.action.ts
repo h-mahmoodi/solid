@@ -31,8 +31,8 @@ const authLogoutAction = (): AuthLogoutAction => ({
 });
 
 export const authActions = {
-  loginRequest: authLoginRequestAction,
-  loginSuccess: authLoginSuccessAction,
-  loginError: authLoginErrorAction,
-  logout: authLogoutAction,
+  [AuthActionType.LOGIN_REQUEST]: authLoginRequestAction,
+  [AuthActionType.LOGIN_SUCCESS]: authLoginSuccessAction,
+  [AuthActionType.LOGIN_ERROR]: authLoginErrorAction,
+  [AuthActionType.LOGOUT]: authLogoutAction,
 };

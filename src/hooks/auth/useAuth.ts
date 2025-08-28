@@ -1,5 +1,5 @@
 import React, { useCallback } from "react";
-import type { AuthAction, User } from "../../context/auth/auth.type";
+import { type AuthAction, type User } from "../../context/auth/auth.type";
 import { authActions } from "../../context/auth/auth.action";
 import {
   removeFromLocalStorage,
@@ -78,19 +78,19 @@ const fakeCheckToken = (token: string): FakeResponse => {
 export const useAuth = (dispatch: React.Dispatch<AuthAction>) => {
   const login = useCallback(
     (credentials: Credentials) => {
-      dispatch(authActions.loginRequest());
+      dispatch(authActions.AUTH_REQUEST());
       const userData = fakeLoginRequest(credentials);
       if (userData.status === FakeResponsetStatus.SUCCESS) {
         saveToLocalStorage(AUTH_TOKEN_KEY, userData.token);
         dispatch(
-          authActions.loginSuccess({
+          authActions.LOGIN_SUCCESS({
             token: userData.token,
             user: userData.user,
           })
         );
       }
       if (userData.status === FakeResponsetStatus.ERROR) {
-        dispatch(authActions.loginError({ error: userData.error }));
+        dispatch(authActions.LOGIN_ERROR({ error: userData.error }));
       }
     },
     [dispatch]
@@ -98,23 +98,23 @@ export const useAuth = (dispatch: React.Dispatch<AuthAction>) => {
 
   const logout = useCallback(() => {
     removeFromLocalStorage(AUTH_TOKEN_KEY);
-    dispatch(authActions.logout());
+    dispatch(authActions.LOGOUT());
   }, [dispatch]);
 
   const check = useCallback(
     (token: string) => {
-      dispatch(authActions.loginRequest());
+      dispatch(authActions.AUTH_REQUEST());
       const response = fakeCheckToken(token);
       if (response.status === FakeResponsetStatus.SUCCESS) {
         dispatch(
-          authActions.loginSuccess({
+          authActions.LOGIN_SUCCESS({
             token: response.token,
             user: response.user,
           })
         );
       }
       if (response.status === FakeResponsetStatus.ERROR) {
-        dispatch(authActions.loginError({ error: response.error }));
+        dispatch(authActions.LOGIN_ERROR({ error: response.error }));
       }
     },
     [dispatch]

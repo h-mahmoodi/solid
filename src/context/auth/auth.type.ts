@@ -1,5 +1,3 @@
-import type { authActions } from "./auth.action";
-
 //Auth State Types
 export enum AuthStatus {
   IDLE = "IDLE",
@@ -80,7 +78,17 @@ export type AuthAction =
   | AuthLoginErrorAction
   | AuthLogoutAction;
 
-export type AuthActionHandler = typeof authActions;
+export type AuthActionByAuthActionType<T extends AuthActionType> = Extract<
+  AuthAction,
+  { type: T }
+>;
+
+export type AuthActionHandlerMap = {
+  [T in AuthActionType]: (
+    state: AuthState,
+    action: AuthActionByAuthActionType<T>
+  ) => AuthState;
+};
 
 export type AuthContextState = {
   state: AuthState;
